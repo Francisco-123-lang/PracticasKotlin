@@ -59,10 +59,11 @@ fun Texts(padding: PaddingValues) {
                 .fillMaxWidth()
         ) {
             Button(
-                onClick = { /* Acción */ },
+                onClick = { println("Botón presionado") },
                 modifier = Modifier
                     .height(240.dp) // Altura de 48 dp
-                    .width(140.dp) // Ancho de 200 dp
+                    .width(140.dp), // Ancho de 200 dp
+
             ) {
                 Text(
                     text = "1",

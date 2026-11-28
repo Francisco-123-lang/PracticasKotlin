@@ -7,23 +7,27 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsStartWidth
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ComposableInferredTargetConstraints
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.BottomCenter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
@@ -36,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.practicaskotlin.ui.theme.FirstExampleTheme
 
-class Ejemplo4 : ComponentActivity() {
+class Ejercicio3Tarea : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -51,50 +55,76 @@ class Ejemplo4 : ComponentActivity() {
 }
 
 @Composable
-fun Textillo(padding : PaddingValues) {
+fun Textillo(padding: PaddingValues) {
     Column(
         modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Green)
             .padding(padding)
-            .fillMaxWidth()
-            .fillMaxHeight()
-            .background(Color.Green),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(20.dp)
     ) {
-        Column (
+        // Fila de arriba
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
         ) {
-            Row(
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(Color.White)
             ) {
-                Text(
-                    text = "Hola mundo 1",
+                Text(text = "Hola mundo 1",
                     modifier = Modifier
-                        .background(Color.White)
-                        .padding(padding)
-                )
-
-                Text(
-                    text = "Hola mundo 3",
-                    modifier = Modifier
-                        .background(Color.Blue)
-                        .padding(padding)
+                        .border(2.dp, Color.Black)
 
                 )
             }
 
-            Row(
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(Color.Blue)
             ) {
-                Text(
-                    text = "Hola mundo 2",
+                Text(text = "Hola mundo 3",
                     modifier = Modifier
-                        .background(Color.Red)
-                        .padding(padding)
-                )
+                        .border(2.dp, Color.Black)
 
-                Text(
-                    text = "Hola mundo 4",
+                )
+            }
+        }
+
+        // Fila de abajo
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(Color.Red)
+            ) {
+                Text(text = "Hola mundo 2",
                     modifier = Modifier
-                        .background(Color.Yellow)
-                        .padding(padding)
+                        .border(2.dp, Color.Black)
+
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(Color.Yellow)
+            ) {
+                Text(text = "Hola mundo 4",
+                    modifier = Modifier
+                        .border(2.dp, Color.Black)
+
                 )
             }
         }

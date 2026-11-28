@@ -17,10 +17,6 @@
             android:exported="true" />
 
         <activity
-            android:name=".ui.theme.MainActivity"
-            android:exported="true" />
-
-        <activity
             android:name=".Ejemplo2"
             android:exported="true" />
 
@@ -30,6 +26,18 @@
 
         <activity
             android:name=".Ejemplo4"
+            android:exported="true" />
+
+        <activity
+            android:name=".ui.theme.Ejercicio1Tarea"
+            android:exported="true" />
+
+        <activity
+            android:name=".Ejercicio2Tarea"
+            android:exported="true" />
+
+        <activity
+            android:name=".Ejercicio3Tarea"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
